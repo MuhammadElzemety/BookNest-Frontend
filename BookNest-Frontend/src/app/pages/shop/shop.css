@@ -1,0 +1,78 @@
+.category-list a {
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.category-list a.active, .category-list a:hover {
+  font-weight: bold;
+  text-decoration: underline !important;
+}
+
+.custom-range::-webkit-slider-runnable-track {
+  background: #000;
+  height: 2px;
+}
+
+.book-item {
+  border: 1px solid #eee;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.book-item:hover {
+  transform: translateY(-5px);
+}
+
+.img-wrapper {
+  aspect-ratio: 3/4;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quick-view {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  padding: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.book-item:hover .quick-view {
+  bottom: 0;
+}
+
+/* تنسيق الـ Checkbox ليكون مربع حاد زي Wix */
+.form-check-input:checked {
+    background-color: #000;
+    border-color: #000;
+}
+
+.form-check-input:focus {
+    box-shadow: none;
+    border-color: #000;
+}
+
+.form-check-label {
+    cursor: pointer;
+    font-weight: 400;
+    color: #333;
+}
+
+/* تنسيق العناوين الجانبية */
+h6 i {
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.border-top {
+    border-top: 1px solid #eee !important;
+}

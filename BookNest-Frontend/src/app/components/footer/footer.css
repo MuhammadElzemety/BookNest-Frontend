@@ -1,0 +1,62 @@
+.main-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #eeeeee;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-logo {
+    letter-spacing: -1px;
+    font-size: 1.5rem;
+}
+
+.footer-desc {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.7;
+}
+
+.ls-1 { letter-spacing: 2px; font-size: 0.8rem; color: #000; }
+
+.f-link {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.f-link:hover {
+    color: #000;
+    padding-left: 5px; /* حركة بسيطة عند الهوفر */
+}
+
+/* الاشتراك */
+.newsletter-form .form-control {
+    border: 1px solid #000;
+    padding: 12px;
+}
+
+.newsletter-form .form-control:focus {
+    box-shadow: none;
+}
+
+.newsletter-form .btn-dark {
+    background-color: #000;
+    border: 1px solid #000;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* السوشيال ميديا */
+.social-links a {
+    color: #000;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #666;
+}
+
+.footer-bottom {
+    border-color: #f5f5f5 !important;
+}

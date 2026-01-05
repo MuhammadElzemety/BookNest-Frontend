@@ -1,0 +1,22 @@
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #adb5bd !important;
+}
+
+.letter-spacing-2 {
+  letter-spacing: 2px;
+}
+
+/* لجعل الـ Navbar يظهر فوق كل شيء */
+.navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}

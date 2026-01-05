@@ -1,0 +1,37 @@
+.letter-spacing-2 { letter-spacing: 2px; }
+
+.cart-item img {
+  width: 100px;
+  height: 140px;
+  object-fit: cover;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid #000;
+  width: fit-content;
+}
+
+.quantity-control button {
+  border: none;
+  background: none;
+  padding: 5px 15px;
+  font-size: 1.2rem;
+}
+
+.quantity-control input {
+  width: 40px;
+  text-align: center;
+  border: none;
+  font-weight: bold;
+}
+
+.summary-box {
+  border: 1px solid #eee;
+}
+
+.btn-dark {
+  background-color: #000;
+  letter-spacing: 1px;
+}

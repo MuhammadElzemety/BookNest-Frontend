@@ -1,0 +1,43 @@
+<div class="container py-5 mt-5">
+  <div class="row g-5">
+    <div class="col-lg-8">
+      <h2 class="fw-bold mb-5 text-uppercase letter-spacing-2">My Cart</h2>
+      
+      <div class="cart-item d-flex align-items-center py-4 border-bottom position-relative">
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=120" class="me-4" alt="Book">
+        <div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">The Enchanted Realm</h5>
+          <p class="text-muted small mb-0">$25.00</p>
+          <div class="quantity-control mt-3">
+            <button class="btn btn-sm">-</button>
+            <input type="text" value="1" readonly>
+            <button class="btn btn-sm">+</button>
+          </div>
+        </div>
+        <div class="text-end">
+          <p class="fw-bold mb-0">$25.00</p>
+          <button class="btn btn-link text-dark p-0 mt-2"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="summary-box p-4 bg-light">
+        <h4 class="fw-bold mb-4 border-bottom pb-3">Order Summary</h4>
+        <div class="d-flex justify-content-between mb-3">
+          <span>Subtotal</span>
+          <span>$25.00</span>
+        </div>
+        <div class="d-flex justify-content-between mb-4">
+          <span>Shipping</span>
+          <span class="text-success">FREE</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-5 border-top pt-3">
+          <span>Total</span>
+          <span>$25.00</span>
+        </div>
+        <button class="btn btn-dark w-100 py-3 rounded-0 fw-bold" routerLink="/checkout">CHECKOUT</button>
+      </div>
+    </div>
+  </div>
+</div>

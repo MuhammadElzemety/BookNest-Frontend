@@ -1,0 +1,29 @@
+.bg-light-gray {
+  background-color: #f6f6f6;
+  min-height: 90vh;
+}
+
+.image-box img {
+  max-width: 400px;
+  box-shadow: 20px 20px 50px rgba(0,0,0,0.1);
+  transition: transform 0.5s ease;
+}
+
+.image-box:hover img {
+  transform: scale(1.03) translateY(-10px);
+}
+
+.price-text {
+  font-size: 2.5rem;
+  font-weight: 300;
+}
+
+.btn-dark {
+  background-color: #000;
+  border: none;
+  letter-spacing: 1px;
+}
+
+.btn-dark:hover {
+  background-color: #333;
+}

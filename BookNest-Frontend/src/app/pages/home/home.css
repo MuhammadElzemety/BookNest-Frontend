@@ -1,0 +1,90 @@
+.main-title {
+    font-family: 'Montserrat', sans-serif;
+  letter-spacing: -2px;
+  line-height: 0.9;
+  color: #000;
+}
+
+.hero-image {
+  max-height: 80vh;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.02); /* تأثير خفيف عند المرور بالماوس */
+}
+
+.hero-section {
+    overflow: hidden;
+}
+
+@media (max-width: 991px) {
+.main-title { font-size: 3.5rem; }
+.min-vh-100 { min-height: auto !important; padding: 50px 0; }
+}
+.white-space-nowrap {
+  white-space: nowrap;
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden; /* بيخفي أي حاجة خارج الحدود */
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content; /* بياخد حجم المحتوى بالكامل */
+  animation: loop-scroll 15s linear infinite; /* سرعة الحركة */
+}
+
+.marquee-item {
+  display: inline-block;
+  padding: 0 2rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.book-card img {
+  transition: transform 0.5s ease;
+}
+
+.book-card:hover img {
+  transform: scale(1.1);
+}
+
+.card-hover-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: 0.3s;
+}
+
+.book-card:hover .card-hover-overlay {
+  opacity: 1;
+}
+
+.ls-2 { letter-spacing: 2px; }
+
+input:focus, textarea:focus {
+  border-color: #000 !important;
+}
+
+@keyframes loop-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* بنتحرك بمقدار نص العرض بالظبط لأننا مكررين النص */
+    transform: translateX(-50%);
+  }
+}
+
+/* لو حابب الشريط يوقف لما المستخدم يلمسه بالماوس (حركة احترافية) */
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+

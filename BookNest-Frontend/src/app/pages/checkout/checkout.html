@@ -1,0 +1,56 @@
+<div class="container py-5 mt-5">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <h3 class="fw-bold mb-4 text-uppercase">Checkout</h3>
+      
+      <div class="checkout-section mb-5">
+        <h5 class="fw-bold mb-3 border-bottom pb-2">1. Delivery Address</h5>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <input type="text" class="form-control rounded-0 border-dark-subtle p-3" placeholder="First Name *">
+          </div>
+          <div class="col-md-6">
+            <input type="text" class="form-control rounded-0 border-dark-subtle p-3" placeholder="Last Name *">
+          </div>
+          <div class="col-12">
+            <input type="text" class="form-control rounded-0 border-dark-subtle p-3" placeholder="Address *">
+          </div>
+          <div class="col-md-6">
+            <input type="text" class="form-control rounded-0 border-dark-subtle p-3" placeholder="City *">
+          </div>
+          <div class="col-md-6">
+            <input type="text" class="form-control rounded-0 border-dark-subtle p-3" placeholder="Phone *">
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h5 class="fw-bold mb-3 border-bottom pb-2">2. Payment Method</h5>
+        <div class="payment-options p-4 border bg-light">
+          <div class="form-check mb-3">
+            <input class="form-check-input border-dark" type="radio" name="payment" id="stripe" checked>
+            <label class="form-check-label fw-bold" for="stripe">
+              Credit Card (Stripe) <i class="bi bi-credit-card ms-2"></i>
+            </label>
+          </div>
+          <p class="small text-muted ps-4">Safe and secure payment via Stripe. All major cards accepted.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="order-summary-sidebar p-4 border">
+        <h5 class="fw-bold mb-4">Your Order</h5>
+        <div class="d-flex justify-content-between mb-3 border-bottom pb-3">
+          <span class="small">The Enchanted Realm (x1)</span>
+          <span class="fw-bold">$25.00</span>
+        </div>
+        <div class="d-flex justify-content-between fs-4 fw-bold mt-4">
+          <span>Total</span>
+          <span>$25.00</span>
+        </div>
+        <button class="btn btn-dark w-100 mt-5 py-3 rounded-0 fw-bold">PLACE ORDER</button>
+      </div>
+    </div>
+  </div>
+</div>
