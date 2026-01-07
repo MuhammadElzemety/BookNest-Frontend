@@ -1,0 +1,44 @@
+.ls-2 { letter-spacing: 2px; }
+
+/* تنسيق السايد بار المخصص */
+.custom-nav .nav-link {
+    color: #666;
+    background: none;
+    border-radius: 0;
+    text-align: left;
+    padding: 15px 20px;
+    font-weight: 500;
+    transition: all 0.3s;
+    border-left: 3px solid transparent;
+}
+
+.custom-nav .nav-link.active {
+    color: #000;
+    background-color: #f8f9fa;
+    border-left-color: #000;
+    font-weight: bold;
+}
+
+.custom-nav .nav-link:hover:not(.active) {
+    background-color: #fafafa;
+    color: #333;
+}
+
+/* جداول الآدمن */
+.table thead th {
+    letter-spacing: 1px;
+    font-size: 0.75rem;
+    border-bottom: 2px solid #eee;
+}
+
+.table tbody td {
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.bg-success-subtle { background-color: #e8f5e9 !important; }
+.bg-warning-subtle { background-color: #fff3e0 !important; }
+.bg-info-subtle { background-color: #e3f2fd !important; }

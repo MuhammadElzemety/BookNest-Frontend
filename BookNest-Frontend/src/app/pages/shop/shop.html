@@ -82,20 +82,24 @@
       </div>
 
       <div class="row">
-        <div class="col-md-4 mb-5">
-          <div class="book-item shadow-sm h-100">
-            <div class="img-wrapper position-relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1543004218-ee141104975a?q=80&w=800" class="img-fluid" alt="Book Cover">
-              <div class="quick-view">Quick View</div>
-            </div>
-            <div class="p-3 text-center">
-              <h6 class="fw-bold mb-1">The Enchanted Realm</h6>
-              <p class="text-muted small mb-2">Dawy Reidi</p>
-              <p class="fw-bold">$25.00</p>
-            </div>
-          </div>
+  @for (book of books(); track book.id) {
+    <div class="col-md-4 mb-5">
+      <div class="book-item shadow-sm h-100">
+        <div class="img-wrapper position-relative overflow-hidden">
+          <img [src]="book.imageUrl" class="img-fluid" [alt]="book.title">
+          <div class="quick-view">Quick View</div>
         </div>
+        <div class="p-3 text-center">
+          <h6 class="fw-bold mb-1">{{ book.title }}</h6>
+          <p class="text-muted small mb-2">{{ book.author }}</p>
+          <p class="fw-bold">${{ book.price }}</p>
         </div>
+      </div>
+    </div>
+  } @empty {
+    <p class="text-center">No books found.</p>
+  }
+</div>
     </div>
   </div>
 </div>
