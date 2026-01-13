@@ -1,4 +1,4 @@
-<div class="container-fluid px-lg-5  py-5 mt-5">
+<div class="container-fluid px-lg-5 py-5 mt-5">
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-dark">Home</a></li>
@@ -8,99 +8,140 @@
 
   <div class="row">
     <div class="col-lg-3 pe-lg-5">
-  <h4 class="fw-bold mb-4">Browse by</h4>
-  <ul class="list-unstyled category-list mb-5">
-    <li class="mb-2"><a href="#" class="text-dark text-decoration-none active">All Products</a></li>
-    <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Fiction</a></li>
-    <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Graphic Novels</a></li>
-    <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Nonfiction</a></li>
-    <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Programming</a></li>
-  </ul>
+      <h4 class="fw-bold mb-4">Browse by</h4>
+      <ul class="list-unstyled category-list mb-5">
+        @for (cat of ['All Products', 'Fiction', 'Graphic Novels', 'Nonfiction', 'Programming'];
+        track cat) {
+        <li class="mb-2">
+          <a
+            href="javascript:void(0)"
+            (click)="changeCategory(cat)"
+            [class.active]="selectedCategory() === cat"
+            class="text-dark text-decoration-none"
+          >
+            {{ cat }}
+          </a>
+        </li>
+        }
+      </ul>
 
-  <h5 class="fw-bold mb-3 border-top pt-4">Filter by</h5>
-  
-  <div class="mb-4">
-    <label class="form-label d-flex justify-content-between mb-3">
-      Price <span>$15 - $35</span>
-    </label>
-    <input type="range" class="form-range custom-range" min="15" max="35">
-  </div>
+      <h5 class="fw-bold mb-3 border-top pt-4">Filter by</h5>
 
-  <div class="mb-4 border-top pt-3">
-    <h6 class="fw-bold mb-3 d-flex justify-content-between align-items-center">
-      Binding <i class="bi bi-dash"></i>
-    </h6>
-    <div class="form-check mb-2">
-      <input class="form-check-input rounded-0 border-dark" type="checkbox" id="hardcover">
-      <label class="form-check-label small" for="hardcover">Hardcover</label>
+      <div class="mb-4">
+        <label class="form-label d-flex justify-content-between mb-3">
+          Price <span>$15 - ${{ maxPrice() }}</span>
+        </label>
+        <input
+          type="range"
+          class="form-range custom-range"
+          min="15"
+          max="150"
+          [value]="maxPrice()"
+          (input)="changePrice($event)"
+        />
+      </div>
     </div>
-    <div class="form-check mb-2">
-      <input class="form-check-input rounded-0 border-dark" type="checkbox" id="softcover">
-      <label class="form-check-label small" for="softcover">Softcover</label>
-    </div>
-  </div>
-
-  <div class="mb-4 border-top pt-3">
-    <h6 class="fw-bold mb-3 d-flex justify-content-between align-items-center">
-      Edition <i class="bi bi-plus"></i>
-    </h6>
-    <div class="form-check mb-2">
-      <input class="form-check-input rounded-0 border-dark" type="checkbox" id="collectors">
-      <label class="form-check-label small" for="collectors">Collector's Edition</label>
-    </div>
-    <div class="form-check mb-2">
-      <input class="form-check-input rounded-0 border-dark" type="checkbox" id="standard">
-      <label class="form-check-label small" for="standard">Standard</label>
-    </div>
-  </div>
-
-  <div class="mb-4 border-top pt-3">
-    <h6 class="fw-bold mb-3 d-flex justify-content-between align-items-center">
-      Format <i class="bi bi-plus"></i>
-    </h6>
-    <div class="form-check mb-2">
-      <input class="form-check-input rounded-0 border-dark" type="checkbox" id="hardback">
-      <label class="form-check-label small" for="hardback">Hardback</label>
-    </div>
-    <div class="form-check mb-2">
-      <input class="form-check-input rounded-0 border-dark" type="checkbox" id="paperback">
-      <label class="form-check-label small" for="paperback">Paperback</label>
-    </div>
-  </div>
-</div>
     <div class="col-lg-9">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="fw-bold">All Products</h1>
+
         <div class="dropdown">
-          <button class="btn btn-outline-dark dropdown-toggle rounded-0" type="button" data-bs-toggle="dropdown">
-            Sort by: Recommended
+          <button
+            class="btn btn-outline-dark dropdown-toggle rounded-0"
+            type="button"
+            data-bs-toggle="dropdown"
+          >
+            Sort by: {{ currentSort() }}
           </button>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-menu-item p-2 d-block text-decoration-none text-dark" href="#">Newest</a></li>
-            <li><a class="dropdown-menu-item p-2 d-block text-decoration-none text-dark" href="#">Price (low to high)</a></li>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a
+                class="dropdown-menu-item p-2 d-block text-decoration-none text-dark"
+                href="javascript:void(0)"
+                (click)="changeSort('Recommended')"
+                >Recommended</a
+              >
+            </li>
+
+            <li>
+              <a
+                class="dropdown-menu-item p-2 d-block text-decoration-none text-dark"
+                href="javascript:void(0)"
+                (click)="changeSort('Newest')"
+                >Newest</a
+              >
+            </li>
+
+            <li>
+              <a
+                class="dropdown-menu-item p-2 d-block text-decoration-none text-dark"
+                href="javascript:void(0)"
+                (click)="changeSort('Price (low to high)')"
+                >Price (low to high)</a
+              >
+            </li>
+
+            <li>
+              <a
+                class="dropdown-menu-item p-2 d-block text-decoration-none text-dark"
+                href="javascript:void(0)"
+                (click)="changeSort('Price (high to low)')"
+                >Price (high to low)</a
+              >
+            </li>
           </ul>
         </div>
       </div>
 
       <div class="row">
-         @for (book of books(); track book._id) {
-           <div class="col-md-4 mb-5">
-             <div class="book-item shadow-sm h-100">
-               <div class="img-wrapper position-relative overflow-hidden">
-                 <img [src]="book.coverImage" class="img-fluid" [alt]="book.title">
-                 <div class="quick-view">Quick View</div>
-                 </div>
-                 <div class="p-3 text-center">
-                 <h6 class="fw-bold mb-1">{{ book.title }}</h6>
-                 <p class="text-muted small mb-2">{{ book.author }}</p>
-                 <p class="fw-bold">${{ book.price }}</p>
-               </div>
-             </div>
-           </div>
-          } @empty {
-           <p class="text-center">No books found.</p>
-         }
+        @for (book of paginatedBooks(); track book._id) {
+        <div class="col-md-4 mb-5">
+          <div class="book-item shadow-sm h-100">
+            <div class="img-wrapper position-relative overflow-hidden">
+              <img [src]="book.coverImage" class="img-fluid" [alt]="book.title" />
+              <div class="quick-view">Quick View</div>
+            </div>
+            <div class="p-3 text-center">
+              <h6 class="fw-bold mb-1">{{ book.title }}</h6>
+              <p class="text-muted small mb-2">{{ book.author }}</p>
+              <p class="fw-bold">${{ book.price }}</p>
+            </div>
+          </div>
         </div>
+        } @empty {
+        <p class="text-center py-5">No books found.</p>
+        }
+      </div>
+      @if (totalPages() > 1) {
+      <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="currentPage() === 1">
+            <button class="page-link border-dark text-dark" (click)="goToPage(currentPage() - 1)">
+              Previous
+            </button>
+          </li>
+
+          @for (p of [].constructor(totalPages()); track $index) {
+          <li class="page-item" [class.active]="currentPage() === $index + 1">
+            <button
+              class="page-link border-dark"
+              [ngClass]="currentPage() === $index + 1 ? 'bg-dark text-white' : 'text-dark'"
+              (click)="goToPage($index + 1)"
+            >
+              {{ $index + 1 }}
+            </button>
+          </li>
+          }
+
+          <li class="page-item" [class.disabled]="currentPage() === totalPages()">
+            <button class="page-link border-dark text-dark" (click)="goToPage(currentPage() + 1)">
+              Next
+            </button>
+          </li>
+        </ul>
+      </nav>
+      }
     </div>
   </div>
 </div>
