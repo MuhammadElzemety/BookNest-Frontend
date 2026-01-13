@@ -10,6 +10,7 @@ import { ApiService } from '../../services/api';
 })
 export class AdminComponent implements OnInit{
   private apiService = inject(ApiService);
+  
 
 
   // Signal لتخزين قائمة الكتب
@@ -27,15 +28,44 @@ export class AdminComponent implements OnInit{
   }
 
   deleteBook(id: string) {
-    if (confirm('هل أنت متأكد من حذف هذا الكتاب؟')) {
+    if (confirm('Are you sure you want to delete this book?')) {
       this.apiService.deleteBook(id).subscribe({
         next: () => {
-          // تحديث القائمة بعد الحذف
+          // update the signal to remove the deleted book
           this.books.update(prev => prev.filter(b => b._id !== id));
-          alert('تم الحذف بنجاح');
+          alert('Deleted successfully.');
         },
-        error: (err) => alert('فشل الحذف: ' + err.error.message)
+        error: (err) => alert('Unable to delete book: ' + err.error.message)
       });
     }
   }
+  
+  updateBook(id: string) {
+  const newTitle = prompt('Enter new title:');
+  const newPrice = prompt('Enter new price:');
+  const newCoverImage = prompt('Enter new cover image URL:');
+  const newAuthor = prompt('Enter new author:');
+  const newStock = prompt('Enter new stock quantity:');
+  const newDescription = prompt('Enter new description:');
+
+
+  if (newTitle && newPrice && newCoverImage && newAuthor && newStock && newDescription) {
+    const updatedData = {
+      title: newTitle,
+      price: Number(newPrice),
+      coverImage: newCoverImage,
+      author: newAuthor,
+      stock: Number(newStock),
+      description: newDescription
+    };
+
+    this.apiService.updateBook(id, updatedData).subscribe({
+      next: (updatedBook) => {
+        this.books.update(prev => prev.map(book => book._id === id ? updatedBook : book));
+        alert('Book updated successfully.');
+      },
+      error: (err) => alert('Error: ' + err.message)
+    });
+  }
 }
+};

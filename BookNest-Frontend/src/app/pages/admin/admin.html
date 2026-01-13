@@ -40,36 +40,36 @@
                 </tr>
               </thead>
               <tbody class="bg-white">
-  @for (book of books(); track book._id) {
-    <tr>
-      <td class="p-3">
-        <div class="d-flex align-items-center">
-          <img [src]="book.imageUrl" class="me-3" style="width: 40px; height: 55px; object-fit: cover;" alt="">
-          <div>
-            <h6 class="mb-0 fw-bold">{{ book.title }}</h6>
-            <!-- <small class="text-muted">ID: {{ book._id.substring(0,8) }}...</small> -->
-          </div>
-        </div>
-      </td>
-      <td>{{ book.category || 'N/A' }}</td>
-      <td>${{ book.price }}</td>
-      <td>
-        <span class="badge rounded-pill px-3" 
-              [ngClass]="book.stock > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
-          {{ book.stock > 0 ? 'In Stock' : 'Out of Stock' }}
-        </span>
-      </td>
-      <td class="text-end p-3">
-        <button class="btn btn-sm btn-outline-dark rounded-0 me-1">Edit</button>
-        <button (click)="deleteBook(book._id)" class="btn btn-sm btn-outline-danger rounded-0">Delete</button>
-      </td>
-    </tr>
-  } @empty {
-    <tr>
-      <td colspan="5" class="text-center py-5 text-muted">لا يوجد كتب حالياً في المخزن.</td>
-    </tr>
-  }
-</tbody>
+                @for (book of books(); track book._id) {
+                  <tr>
+                    <td class="p-3">
+                      <div class="d-flex align-items-center">
+                        <img [src]="book.coverImage" class="me-3" style="width: 40px; height: 55px; object-fit: cover;" alt="">
+                        <div>
+                          <h6 class="mb-0 fw-bold">{{ book.title }}</h6>
+                          <!-- <small class="text-muted">ID: {{ book._id.substring(0,12) }}...</small> -->
+                        </div>
+                      </div>
+                    </td>
+                    <td>{{ book.category || 'N/A' }}</td>
+                    <td>${{ book.price }}</td>
+                    <td>
+                      <span class="badge rounded-pill px-3" 
+                            [ngClass]="book.stock > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+                        {{ book.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+                      </span>
+                    </td>
+                    <td class="text-end p-3">
+                      <button (click)="updateBook(book._id)" class="btn btn-sm btn-outline-dark rounded-0 me-1">Edit</button>
+                      <button (click)="deleteBook(book._id)" class="btn btn-sm btn-outline-danger rounded-0">Delete</button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="5" class="text-center py-5 text-muted">لا يوجد كتب حالياً في المخزن.</td>
+                  </tr>
+                }
+              </tbody>
             </table>
           </div>
         </div>

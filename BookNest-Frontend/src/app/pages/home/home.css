@@ -12,16 +12,21 @@
 }
 
 .hero-image:hover {
-    transform: scale(1.02); /* تأثير خفيف عند المرور بالماوس */
+  transform: scale(1.02); /* تأثير خفيف عند المرور بالماوس */
 }
 
 .hero-section {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 @media (max-width: 991px) {
-.main-title { font-size: 3.5rem; }
-.min-vh-100 { min-height: auto !important; padding: 50px 0; }
+  .main-title {
+    font-size: 3.5rem;
+  }
+  .min-vh-100 {
+    min-height: auto !important;
+    padding: 50px 0;
+  }
 }
 .white-space-nowrap {
   white-space: nowrap;
@@ -57,19 +62,28 @@
 
 .card-hover-overlay {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0,0,0,0.2);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; transition: 0.3s;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
 }
 
 .book-card:hover .card-hover-overlay {
   opacity: 1;
 }
 
-.ls-2 { letter-spacing: 2px; }
+.ls-2 {
+  letter-spacing: 2px;
+}
 
-input:focus, textarea:focus {
+input:focus,
+textarea:focus {
   border-color: #000 !important;
 }
 
@@ -88,3 +102,69 @@ input:focus, textarea:focus {
   animation-play-state: paused;
 }
 
+/* ضبط المسافات */
+.swiper {
+  width: 100%;
+  padding: 20px 40px; /* مساحة للأسهم */
+}
+
+.swiper-slide {
+  height: auto; /* لضمان تساوي الطول */
+}
+
+/* تخصيص شكل الأسهم */
+.swiper-button-next,
+.swiper-button-prev {
+  background: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 18px; /* تصغير حجم السهم */
+  font-weight: bold;
+}
+
+/* 1. الحاوية الكبيرة يجب أن تكون نسبية لتتحرك الأسهم داخلها */
+.container.position-relative {
+  padding-left: 60px;
+  padding-right: 60px;
+}
+
+/* 2. تخصيص الأسهم */
+.custom-arrow {
+  color: #000 !important; /* لون السهم أسود */
+  background: #fff; /* خلفية بيضاء للسهم */
+  width: 45px !important;
+  height: 45px !important;
+  border-radius: 50%; /* جعل السهم دائري */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* ظل خفيف ليبرز */
+  top: 50%; /* في منتصف الارتفاع */
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+/* 3. تحريك السهم اليمين للخارج */
+.swiper-button-next {
+  right: 5px !important; /* تقليل المسافة من اليمين ليظهر خارج السلايدر */
+}
+
+/* 4. تحريك السهم اليسار للخارج */
+.swiper-button-prev {
+  left: 5px !important; /* تقليل المسافة من اليسار ليظهر خارج السلايدر */
+}
+
+/* 5. تصغير حجم أيقونة السهم داخل الدائرة */
+.custom-arrow::after {
+  font-size: 18px !important;
+  font-weight: bold;
+}
+
+/* 6. تحسين المظهر عند التمرير بالماوس */
+.custom-arrow:hover {
+  background: #000;
+  color: #fff !important;
+}
