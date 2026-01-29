@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, OnInit, inject, signal } from '@angular/core';
 import { ApiService } from '../../services/api';
 import { RouterLink } from '@angular/router';
+import { CartService } from '../../services/cart';
+import { WishlistService } from '../../services/wishlist';
 
 declare var Swiper: any;
 
@@ -12,6 +14,8 @@ declare var Swiper: any;
 })
 export class HomeComponent implements OnInit, AfterViewInit {
 private apiService = inject(ApiService);
+private cartService = inject(CartService);
+private wishlistService = inject(WishlistService);
   
   // استخدام الـ Signal لتخزين الكتب
   books = signal<any[]>([]);
@@ -51,5 +55,21 @@ private apiService = inject(ApiService);
         1024: { slidesPerView: 4 }, // كمبيوتر (4 كتب)
       },
     });
+  }
+  addToCart(book: any) {
+    this.cartService.addToCart(book);
+    // ممكن هنا تضيف SweetAlert أو Toast عشان تنبه المستخدم
+    alert(`${book.title} added to cart!`); 
+  }
+
+  // دالة للتحقق هل الكتاب موجود في المفضلة أم لا
+  isInWishlist(book: any): boolean {
+    // بنفحص الليستة اللي في السيرفس لو فيها كتاب بنفس الـ ID
+    return this.wishlistService.wishlistItems().some(item => item._id === book._id);
+  }
+
+  addToWishlist(book: any) {
+    this.wishlistService.addToWishlist(book);
+    alert(`${book.title} added to wishlist!`);
   }
 }

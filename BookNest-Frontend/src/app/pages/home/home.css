@@ -1,3 +1,6 @@
+/* =========================================
+   1. Hero Section & Typography
+========================================= */
 .main-title {
   font-family: 'Montserrat', sans-serif;
   letter-spacing: -2px;
@@ -12,70 +15,15 @@
 }
 
 .hero-image:hover {
-  transform: scale(1.02); /* تأثير خفيف عند المرور بالماوس */
+  transform: scale(1.02);
 }
 
 .hero-section {
   overflow: hidden;
 }
 
-@media (max-width: 991px) {
-  .main-title {
-    font-size: 3.5rem;
-  }
-  .min-vh-100 {
-    min-height: auto !important;
-    padding: 50px 0;
-  }
-}
 .white-space-nowrap {
   white-space: nowrap;
-}
-
-.marquee-container {
-  width: 100%;
-  overflow: hidden; /* بيخفي أي حاجة خارج الحدود */
-  white-space: nowrap;
-  position: relative;
-}
-
-.marquee-content {
-  display: flex;
-  width: max-content; /* بياخد حجم المحتوى بالكامل */
-  animation: loop-scroll 15s linear infinite; /* سرعة الحركة */
-}
-
-.marquee-item {
-  display: inline-block;
-  padding: 0 2rem;
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.book-card img {
-  transition: transform 0.5s ease;
-}
-
-.book-card:hover img {
-  transform: scale(1.1);
-}
-
-.card-hover-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: 0.3s;
-}
-
-.book-card:hover .card-hover-overlay {
-  opacity: 1;
 }
 
 .ls-2 {
@@ -87,84 +35,174 @@ textarea:focus {
   border-color: #000 !important;
 }
 
-@keyframes loop-scroll {
-  from {
-    transform: translateX(0);
+@media (max-width: 991px) {
+  .main-title {
+    font-size: 3.5rem;
   }
-  to {
-    /* بنتحرك بمقدار نص العرض بالظبط لأننا مكررين النص */
-    transform: translateX(-50%);
+  .min-vh-100 {
+    min-height: auto !important;
+    padding: 50px 0;
   }
 }
 
-/* لو حابب الشريط يوقف لما المستخدم يلمسه بالماوس (حركة احترافية) */
+/* =========================================
+   2. Marquee Animation (الشريط المتحرك)
+========================================= */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content;
+  animation: loop-scroll 15s linear infinite;
+}
+
+.marquee-item {
+  display: inline-block;
+  padding: 0 2rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
 .marquee-container:hover .marquee-content {
   animation-play-state: paused;
 }
 
-/* ضبط المسافات */
+@keyframes loop-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =========================================
+   3. Book Card Styles (تصميم الكتاب)
+========================================= */
+.book-card {
+  background: #fff;
+  border: none;
+  text-align: center;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important;
+  height: 100%; /* عشان ياخد طول السلايد */
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* منطقة الصورة Wrapper */
+.img-wrapper {
+  aspect-ratio: 3/4;
+  background-color: #f8f9fa;
+  position: relative;
+  overflow: hidden;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.book-card:hover .img-wrapper img {
+  transform: scale(1.05);
+}
+
+/* Quick View Overlay */
+.quick-view-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0 ; /* ظاهر دائماً بناءً على طلبك السابق */
+  transition: all 0.3s ease;
+}
+
+.quick-view-overlay:hover {
+  opacity: 1; /* مخفي افتراضياً */
+  
+}
+
+/* النصوص والأزرار داخل الكارت */
+.card-title {
+  font-size: 1rem;
+  letter-spacing: -0.5px;
+}
+
+.price {
+  color: #2c3e50;
+}
+
+.add-to-cart-btn {
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px;
+  transition: background-color 0.2s;
+}
+
+.wishlist-btn {
+  width: 45px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+  border-color: #dee2e6;
+}
+
+.wishlist-btn:hover {
+  background-color: #f8f9fa;
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+/* =========================================
+   4. Swiper Customization (السلايدر)
+========================================= */
 .swiper {
   width: 100%;
-  padding: 20px 40px; /* مساحة للأسهم */
+  padding: 20px 10px; /* مسافة عشان الظل ميتأكلش */
 }
 
 .swiper-slide {
-  height: auto; /* لضمان تساوي الطول */
+  height: auto;
+  padding: 10px; /* مسافة بين الكروت */
 }
 
-/* تخصيص شكل الأسهم */
+/* تخصيص الأسهم */
 .swiper-button-next,
 .swiper-button-prev {
-  background: white;
-  width: 40px;
-  height: 40px;
+  background: #fff;
+  color: #000 !important;
+  width: 45px;
+  height: 45px;
   border-radius: 50%;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.swiper-button-next::after,
-.swiper-button-prev::after {
-  font-size: 18px; /* تصغير حجم السهم */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   font-weight: bold;
 }
 
-/* 1. الحاوية الكبيرة يجب أن تكون نسبية لتتحرك الأسهم داخلها */
-.container.position-relative {
-  padding-left: 60px;
-  padding-right: 60px;
-}
-
-/* 2. تخصيص الأسهم */
-.custom-arrow {
-  color: #000 !important; /* لون السهم أسود */
-  background: #fff; /* خلفية بيضاء للسهم */
-  width: 45px !important;
-  height: 45px !important;
-  border-radius: 50%; /* جعل السهم دائري */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* ظل خفيف ليبرز */
-  top: 50%; /* في منتصف الارتفاع */
-  transform: translateY(-50%);
-  z-index: 10;
-}
-
-/* 3. تحريك السهم اليمين للخارج */
-.swiper-button-next {
-  right: 5px !important; /* تقليل المسافة من اليمين ليظهر خارج السلايدر */
-}
-
-/* 4. تحريك السهم اليسار للخارج */
-.swiper-button-prev {
-  left: 5px !important; /* تقليل المسافة من اليسار ليظهر خارج السلايدر */
-}
-
-/* 5. تصغير حجم أيقونة السهم داخل الدائرة */
-.custom-arrow::after {
+.swiper-button-next:after,
+.swiper-button-prev:after {
   font-size: 18px !important;
-  font-weight: bold;
 }
 
-/* 6. تحسين المظهر عند التمرير بالماوس */
-.custom-arrow:hover {
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
   background: #000;
   color: #fff !important;
 }

@@ -11,10 +11,10 @@ import { Router } from '@angular/router';
   styleUrl: './login.css',
 })
 export class LoginComponent {
-private apiService = inject(ApiService);
+  private apiService = inject(ApiService);
   private router = inject(Router);
 
-  // استخدام Signals للبيانات
+  // Signals for form fields
   email = signal('');
   password = signal('');
 
@@ -23,13 +23,13 @@ private apiService = inject(ApiService);
     
     this.apiService.login(credentials).subscribe({
       next: (res: any) => {
-        // حفظ الـ Token والبيانات
+        // save token and user info in localStorage
         localStorage.setItem('token', res.token);
         localStorage.setItem('user', JSON.stringify(res.user));
         
-        alert('Welcome back!');
+        alert(`Welcome back, ${res.user.fullName}!`);
         
-        // لو يوزر عادي يروح الشوب، لو آدمن يروح الداشبورد
+        // if user is admin, navigate to admin dashboard
         if (res.user.role=='admin') {
           this.router.navigate(['/admin']);
         } else {

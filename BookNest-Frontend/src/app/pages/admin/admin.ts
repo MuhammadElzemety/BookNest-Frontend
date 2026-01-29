@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ApiService } from '../../services/api';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-admin',
@@ -15,9 +16,11 @@ export class AdminComponent implements OnInit{
 
   // Signal لتخزين قائمة الكتب
   books = signal<any[]>([]);
+  reviews = signal<any[]>([]);
 
   ngOnInit() {
     this.loadBooks();
+    this.loadReviews();
   }
 
   loadBooks() {
@@ -25,6 +28,43 @@ export class AdminComponent implements OnInit{
       next: (data) => this.books.set(data),
       error: (err) => console.error('Error loading books:', err)
     });
+  }
+
+  loadReviews() {
+    this.apiService.getAllReviews().subscribe({
+      next: (data) => this.reviews.set(data),
+      error: (err) => console.error('Error loading reviews:', err)
+    });
+  }
+
+  changeReviewStatus(id: string, newStatus: string) {
+    const token = localStorage.getItem('userToken'); 
+
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${token}`
+  });
+    this.apiService.updateReviewStatus(id, newStatus).subscribe({
+      next: (updatedReview: any) => { // نحدد النوع any مؤقتاً
+        // تحديث الحالة محلياً في الـ Signal
+        this.reviews.update(prev => 
+          prev.map(r => r._id === id ? { ...r, status: newStatus } : r)
+        );
+        alert(`Review marked as ${newStatus}`);
+      },
+      error: (err) => alert('Error updating status')
+    });
+  }
+
+  deleteReviewAdmin(id: string) {
+    if(confirm('Are you sure you want to delete this review?')) {
+      this.apiService.deleteReview(id).subscribe({
+        next: () => {
+          this.reviews.update(prev => prev.filter(r => r._id !== id));
+          alert('Review deleted');
+        },
+        error: (err) => alert('Error deleting review')
+      });
+    }
   }
 
   deleteBook(id: string) {

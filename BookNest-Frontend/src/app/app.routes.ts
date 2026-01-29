@@ -13,12 +13,11 @@ import { authGuard } from './guards/auth-guard';
 export const routes: Routes = [
     { path: '', component: HomeComponent },
     { path: 'shop', component: ShopComponent },
-    { path: 'book/:id', component: BookDetailsComponent },
+    { path: 'books/:id', component: BookDetailsComponent },
     { path: 'wishlist', component: WishlistComponent },
     { path: 'cart', component: CartComponent },
     { path: 'checkout', component: CheckoutComponent },
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'admin', component: AdminComponent, canActivate: [authGuard] },
-
 ];

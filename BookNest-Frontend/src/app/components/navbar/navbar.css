@@ -16,7 +16,74 @@
   letter-spacing: 2px;
 }
 
-/* لجعل الـ Navbar يظهر فوق كل شيء */
+/* Navbar enhancements */
 .navbar {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Badge enhancements */
+.badge {
+    position: relative;
+    top: -10px;
+    font-size: 0.75rem;
+    padding: 0;
+}
+
+/* Button enhancements */
+.btn-outline-dark {
+    color: #adb5bd;
+    border-width: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-dark:hover {
+    color: #fff;
+}
+
+/* Responsive adjustments for mobile devices */
+@media (max-width: 991px) {
+    .d-flex.gap-2 {
+        margin-top: 15px;
+        justify-content: flex-start;
+    }
+}
+
+/* 3. Dropdown on Hover Logic (للشاشات الكبيرة فقط) */
+@media (min-width: 992px) {
+  .user-dropdown {
+    position: relative;
+  }
+  
+  /* إظهار القائمة عند الوقوف على العنصر الأب */
+  .user-dropdown:hover .dropdown-menu {
+    display: block;
+    top: 100%;
+    margin-top: 0;
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+/* تأثير ظهور ناعم */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* تنسيق صورة الأفاتار */
+.user-avatar {
+  width: 32px; 
+  height: 32px;
+  font-size: 0.9rem;
+}
+
+/* تنسيق عناصر القائمة */
+.dropdown-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dropdown-item:active, .dropdown-item:focus {
+  background-color: #333;
+  color: #fff;
 }

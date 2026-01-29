@@ -1,18 +1,23 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ApiService } from '../../services/api';
 import { CommonModule } from '@angular/common';
-
+import { CartService } from '../../services/cart'; 
+import { WishlistService } from '../../services/wishlist'; 
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-shop',
-  imports: [CommonModule],
-  templateUrl: './shop.html',
+  imports: [CommonModule, RouterLink],
+  templateUrl: './shop.html', 
   styleUrl: './shop.css',
 })
 export class ShopComponent implements OnInit {
 
-private apiService = inject(ApiService);
-  
+  private apiService = inject(ApiService);
+  // private router = inject(Router);
+  private cartService = inject(CartService); 
+  private wishlistService = inject(WishlistService);
+
   // استخدام الـ Signal لتخزين الكتب
   books = signal<any[]>([]);
 
@@ -21,7 +26,7 @@ private apiService = inject(ApiService);
   maxPrice = signal<number>(150);
   currentPage = signal<number>(1);
   currentSort = signal<string>('Recommended');
-  pageSize = 6;
+  pageSize = 9;
 
   ngOnInit() {
     this.apiService.getBooks().subscribe({
@@ -95,4 +100,31 @@ private apiService = inject(ApiService);
     this.currentSort.set(sortType);
     this.currentPage.set(1); // نرجع للصفحة الأولى لما نغير الترتيب
   }
+
+  addToCart(book: any) {
+    this.cartService.addToCart(book);
+    // ممكن هنا تضيف SweetAlert أو Toast عشان تنبه المستخدم
+    alert(`${book.title} added to cart!`); 
+  }
+
+  // دالة للتحقق هل الكتاب موجود في المفضلة أم لا
+  isInWishlist(book: any): boolean {
+    // بنفحص الليستة اللي في السيرفس لو فيها كتاب بنفس الـ ID
+    return this.wishlistService.wishlistItems().some(item => item._id === book._id);
+  }
+
+  addToWishlist(book: any) {
+    this.wishlistService.addToWishlist(book);
+    alert(`${book.title} added to wishlist!`);
+  }
+
+//   goToDetails(id: string) {
+//   this.apiService.getBookById(id).subscribe({
+//     next: (book) => {
+//       // التنقل إلى صفحة تفاصيل الكتاب مع تمرير الـ ID في الرابط
+//       this.router.navigate(['/books', id]);
+//     },
+//     error: (err) => console.error('Error fetching book details:', err )
+//   })
+// }
 }
